@@ -1,17 +1,16 @@
 # Rose Empire project instructions
 
 ## Business
-Rose Empire is a UK B2B wholesale bedding supplier focused on mattress protectors and pillows (microfibre value line and cotton shell premium zip-bag line).
+Rose Empire (`www.roseempire.co.uk`) is a Manchester-based UK Rank-and-Rent, Local SEO, AEO/GEO and B2B Lead Generation agency with an in-house CRM of 31,700+ UK B2B contacts.
 
 ## Audience
-Hotels, care homes, retailers, procurement teams, guest houses, distributors.
+Manchester and UK service businesses (trades, clinics, commercial cleaning, property maintenance, professional services) and B2B companies seeking exclusive inbound leads and local SEO.
 
 ## Main goals
-- Increase qualified quote requests
-- Increase catalog downloads
-- Improve mobile conversion
-- Improve trust and clarity on product pages
-- Support SEO landing pages for trade buyers
+- Increase qualified territory & lead enquiries
+- Rank top for Manchester Local SEO, Rank & Rent UK, AEO/GEO and B2B lead generation
+- Improve mobile conversion and call/WhatsApp clicks
+- Monetise existing CRM lead pipelines and inbound ranked assets
 
 ## Working style
 - Always audit before editing
@@ -23,8 +22,7 @@ Hotels, care homes, retailers, procurement teams, guest houses, distributors.
 
 ## Metrics
 Track:
-- Quote button clicks
-- Catalog downloads
-- Form submissions
-- Call clicks
+- Territory / lead request form submissions
+- Call & WhatsApp clicks
+- Service page engagement
 - Conversion by traffic source

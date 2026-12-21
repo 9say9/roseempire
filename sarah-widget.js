@@ -29,7 +29,7 @@
 
   const config = {
     clientId: script?.dataset?.clientId || "default",
-    title: script?.dataset?.title || "Vera",
+    title: script?.dataset?.title || "Sarah",
     accent: script?.dataset?.accent || "#0d7a6f",
     chatApi:
       script?.dataset?.chatApi ||
@@ -43,7 +43,7 @@
     premiumFx: script?.dataset?.fx === "true" || script?.dataset?.premiumFx === "true",
   };
 
-  const PUBLIC_STATUS = "Wholesale sales assistant · online";
+  const PUBLIC_STATUS = "Lead gen & SEO assistant · online";
 
   function hexToRgb(hex) {
     const h = String(hex || "#8b5cf6").replace("#", "");
@@ -57,31 +57,38 @@
 
   const PAGE_PROFILES = [
     {
-      id: "hotels",
-      test: (p) => /hotels/i.test(p),
-      nudge: "Equipping a hotel? I can help with trade pricing, MOQs, and a quick quote.",
-      chips: ["Hotel-grade protectors", "MOQ & pricing", "Chat on WhatsApp"],
+      id: "rank-and-rent",
+      test: (p) => /rank-and-rent/i.test(p),
+      nudge: "Looking for exclusive Rank & Rent leads in your postcode? Tell me your niche and area.",
+      chips: ["How Rank & Rent works", "Check territory", "Chat on WhatsApp"],
       topic: "sales",
     },
     {
-      id: "care-homes",
-      test: (p) => /care-homes/i.test(p),
-      nudge: "Supplying a care home? Ask me about waterproof protectors, volumes, and trade terms.",
-      chips: ["Care-home bestsellers", "MOQ & pricing", "Chat on WhatsApp"],
+      id: "local-seo",
+      test: (p) => /local-seo/i.test(p),
+      nudge: "Want to rank top 3 in Manchester Google Map Pack? Ask me about our Local SEO stack.",
+      chips: ["Local SEO Manchester", "Request SEO audit", "Chat on WhatsApp"],
       topic: "sales",
     },
     {
-      id: "wholesale",
-      test: (p) => /wholesale|protector/i.test(p),
-      nudge: "Looking at wholesale protectors? I can walk you through products, MOQ, and next steps.",
-      chips: ["Product range", "Trade pricing", "Chat on WhatsApp"],
+      id: "aeo-geo",
+      test: (p) => /aeo-geo/i.test(p),
+      nudge: "Want ChatGPT and Perplexity to recommend your business? Ask me about AEO & GEO.",
+      chips: ["What is AEO & GEO?", "Check AI visibility", "Chat on WhatsApp"],
+      topic: "sales",
+    },
+    {
+      id: "b2b-leads",
+      test: (p) => /b2b-lead/i.test(p),
+      nudge: "Need UK B2B leads now? We have 31,700+ UK B2B contacts in our CRM across property, hospitality & care.",
+      chips: ["B2B CRM sectors", "Request sample", "Chat on WhatsApp"],
       topic: "sales",
     },
     {
       id: "default",
       test: () => true,
-      nudge: `Hi — I'm ${config.title} from Rose Empire wholesale. Tell me what you need and I'll help you get a trade quote.`,
-      chips: ["What do you sell?", "MOQ & pricing", "Chat on WhatsApp"],
+      nudge: `Hi — I'm ${config.title} from Rose Empire Manchester. Tell me your niche and target area and I'll check lead availability.`,
+      chips: ["Rank & Rent leads", "Local SEO Manchester", "Chat on WhatsApp"],
       topic: "sales",
     },
   ];
@@ -631,60 +638,30 @@
     },
     products: [],
     async load() {
-      try {
-        const res = await fetch("catalog-data.json?v=20260910c", { credentials: "same-origin" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.contact) this.contact = { ...this.contact, ...data.contact };
-        if (data.wholesale) this.wholesale = { ...this.wholesale, ...data.wholesale };
-        if (Array.isArray(data.products)) this.products = data.products;
-        this.ready = true;
-      } catch {
-        /* offline — use baked-in defaults */
-      }
+      this.ready = true;
     },
     listSummary() {
-      if (!this.products.length) {
-        return (
-          "We supply wholesale mattress protectors and feather & down pillows for UK hotels, care homes, guest houses and retailers:\n" +
-          "• WQMP — Waterproof Quilted Mattress Protector (silent TPU, OEKO-TEX)\n" +
-          "• QMP — Quilted Mattress Protector (breathable, non-waterproof)\n" +
-          "• Terry Waterproof Mattress Protector (limited offer −50p all sizes)\n" +
-          "• Microfibre shell feather & down pillows (value, vacuum packed) — £7.00/pc\n" +
-          "• Cotton shell feather & down pillows (premium zip bag) — £8.00/pc"
-        );
-      }
       return (
-        "Here's our wholesale range:\n" +
-        this.products
-          .map((p) => {
-            const from = p.basePrice != null ? ` — from £${Number(p.basePrice).toFixed(2)}/piece` : "";
-            return `• ${p.title}${from}`;
-          })
-          .join("\n")
+        "Rose Empire Manchester offers four core growth services:\n" +
+        "• Rank & Rent UK — rent pre-ranked local websites for 100% exclusive inbound calls & enquiries (zero ad spend)\n" +
+        "• Local SEO Manchester — Google Map Pack top-3, fast local service pages, schema & IndexNow across Greater Manchester\n" +
+        "• AEO & GEO (AI Search) — get recommended by ChatGPT, Perplexity, Gemini & Google AI Overviews\n" +
+        "• UK B2B Lead Generation & CRM — 31,700+ verified UK B2B contacts across property, hospitality, care, procurement & commercial sectors"
       );
     },
-    findProduct(q) {
-      const s = q.toLowerCase();
-      return this.products.find((p) => {
-        const title = (p.title || "").toLowerCase();
-        const id = (p.id || "").toLowerCase();
-        if (/wqmp|waterproof quilted/.test(s) && /wqmp|waterproof quilted/.test(title + id)) return true;
-        if (/\bqmp\b|quilted(?!.*water)/.test(s) && /\bqmp\b|quilted/.test(title + id) && !/waterproof/.test(title)) return true;
-        if (/terry/.test(s) && /terry/.test(title + id)) return true;
-        if (/pillow|goose|duck|down|feather/.test(s) && /pillow|down|feather/.test(title + id)) return true;
-        return title.split(/\s+/).filter((w) => w.length > 3).some((w) => s.includes(w));
-      });
+    findProduct() {
+      return null;
     },
   };
 
   const SalesAgent = {
     facilityPatterns: [
-      [/care\s*home|nursing\s*home|residential\s*care/i, "care home"],
-      [/hotel|hospitality|b&b|bed\s*and\s*breakfast/i, "hotel"],
-      [/guest\s*house|guesthouse|airbnb|short.?let/i, "guest house"],
-      [/retail|shop|store|wholesaler/i, "retailer"],
-      [/distributor|trade\s*buyer|reseller/i, "distributor"],
+      [/roof|plumb|electric|build|hvac|boiler|landscap|driveway|trade/i, "local trades"],
+      [/clean|fm|facilit|maintenance|pest/i, "commercial services"],
+      [/dental|clinic|aesthetic|physio|chiro|medical/i, "clinic"],
+      [/property|letting|estate|block\s*manage/i, "property"],
+      [/accountant|solicitor|law|mortgage|finance|consult/i, "professional services"],
+      [/hotel|care\s*home|hospitality|b2b/i, "B2B / hospitality"],
     ],
 
     extract(text) {
@@ -722,22 +699,17 @@
       const name = text.match(/(?:my name is|i(?:'m| am)|this is)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
       if (name) lead.name = name[1].trim();
 
-      const product = CatalogFacts.findProduct(text);
-      if (product && !lead.products.includes(product.title)) {
-        lead.products.push(product.title);
-      } else {
-        if (/wqmp|waterproof quilted/i.test(text) && !lead.products.some((p) => /WQMP/i.test(p))) {
-          lead.products.push("WQMP Waterproof Quilted Mattress Protector");
-        }
-        if (/\bterry\b/i.test(text) && !lead.products.some((p) => /Terry/i.test(p))) {
-          lead.products.push("Terry Waterproof Mattress Protector");
-        }
-        if (/\bqmp\b|quilted protector/i.test(text) && !lead.products.some((p) => /\bQMP\b/i.test(p))) {
-          lead.products.push("QMP Quilted Mattress Protector");
-        }
-        if (/pillow|goose|duck|down/i.test(text) && !lead.products.some((p) => /Pillow/i.test(p))) {
-          lead.products.push("Goose Feather & Duck Down Pillows");
-        }
+      if (/rank\s*(?:and|&)\s*rent/i.test(text) && !lead.products.includes("Rank & Rent UK")) {
+        lead.products.push("Rank & Rent UK");
+      }
+      if (/local\s*seo|map\s*pack/i.test(text) && !lead.products.includes("Local SEO Manchester")) {
+        lead.products.push("Local SEO Manchester");
+      }
+      if (/\baeo\b|\bgeo\b|ai\s*search|chatgpt|perplexity/i.test(text) && !lead.products.includes("AEO & GEO")) {
+        lead.products.push("AEO & GEO");
+      }
+      if (/b2b|crm|database|outbound/i.test(text) && !lead.products.includes("UK B2B Lead Pipeline")) {
+        lead.products.push("UK B2B Lead Pipeline");
       }
 
       SalesLead.save();
@@ -747,7 +719,7 @@
     missingField(lead) {
       if (!lead.facilityType) return "facilityType";
       if (!lead.email) return "email";
-      if (!lead.volume) return "volume";
+      if (!lead.region) return "region";
       if (!lead.products.length) return "products";
       if (!lead.business) return "business";
       return null;
@@ -759,14 +731,14 @@
       SalesLead.save();
       const asks = {
         facilityType:
-          "Quick one so I quote the right range — are you buying for a hotel, care home, guest house, retailer, or distributor?",
+          "Quick one so I check the right territory — what service or trade niche are you in (e.g. roofing, cleaning, clinic, property, B2B)?",
         email:
-          "What's the best business email to send your trade quote to?",
-        volume:
-          "Roughly how many pieces are you looking at (per size)? Our MOQ is 20 per size. Container / half-container rates quoted separately.",
+          "What's the best work email or phone number to send your territory & lead availability to?",
+        region:
+          "Which Manchester boroughs or UK postcodes do you want leads in?",
         products:
-          "Which lines are you interested in — waterproof quilted (WQMP), quilted (QMP), terry waterproof, or feather & down pillows?",
-        business: "And what's the business / facility name for the quote?",
+          "Are you looking for Rank & Rent exclusive leads, Local SEO Manchester, AEO/GEO AI search, or our UK B2B CRM pipeline?",
+        business: "And what's your company name?",
       };
       return asks[field] || "";
     },
@@ -778,9 +750,9 @@
       if (/^(hi|hello|hey|good\s*(morning|afternoon|evening)|howdy)\b/.test(lower)) {
         const who = lead.name ? ` ${lead.name}` : "";
         return (
-          `Hello${who}! I'm Sarah, Rose Empire's wholesale representative. ` +
-          `We supply trade mattress protectors and pillows to UK hospitality and care buyers. ` +
-          `What are you looking to order?`
+          `Hello${who}! I'm Sarah at Rose Empire Manchester. ` +
+          `We generate 100% exclusive leads for Manchester & UK businesses via Rank & Rent websites, Local SEO, AEO/GEO and our 31,700+ UK B2B CRM. ` +
+          `What niche and area are you targeting?`
         );
       }
 
@@ -796,44 +768,29 @@
         );
       }
 
-      if (/moq|minimum\s*order|min(?:imum)?\s*qty|how many (?:do i|must i) (?:need|order)/i.test(q)) {
-        const moq = CatalogFacts.wholesale.moqPerSize || 20;
+      if (/rank\s*(?:and|&)\s*rent|how.*rank.*work|exclusive/i.test(q)) {
         return (
-          `Our MOQ is ${moq} pieces per product size (${CatalogFacts.wholesale.boxLabel || "1 trade box"}). ` +
-          `Want me to help you build a quote on the site?`
+          `With Rank & Rent, we build and rank local service websites in Manchester and across the UK for high-intent buyer searches. ` +
+          `Every call and quote enquiry goes 100% exclusively to one partner business per niche and postcode — never shared with competitors. ` +
+          `Tell me your niche and target postcodes to check availability.`
         );
       }
 
-      if (/discount|volume|bulk\s*pric|tier/i.test(q)) {
+      if (/local\s*seo|map\s*pack|manchester\s*seo/i.test(q)) {
         return (
-          `Trade prices are listed by size on the site.\n` +
-          `MOQ stays at 20 per size. For container or half-container orders we quote separately.\n` +
-          `Tell me your rough volume and I'll help you start a quote.`
+          `Our Local SEO Manchester stack covers Google Business Profile (Map Pack top 3), fast borough-level service pages across all 10 Greater Manchester boroughs, LocalBusiness/Service schema, IndexNow and call/form conversion tracking.`
         );
       }
 
-      if (/deliver|shipping|freight|post(?:age)?|uk\s*wide/i.test(q)) {
+      if (/\baeo\b|\bgeo\b|chatgpt|perplexity|ai\s*search/i.test(q)) {
         return (
-          `Yes — we deliver UK-wide. Shipping is £10 per trade box on the UK mainland (England & Wales) and £15 per box for Scotland and Northern Ireland. VAT applies to products and shipping. ` +
-          `Add your lines to Request a quote and you'll see the exact freight + VAT before you submit.`
+          `AEO (Answer Engine Optimisation) and GEO (Generative Engine Optimisation) structure your site, llms.txt, entity schema and citations so ChatGPT, Perplexity, Gemini and Google AI Overviews recommend your business when buyers search in Manchester.`
         );
       }
 
-      if (/oeko|certif|test\s*report|uk\s*test|bs\s*en/i.test(q)) {
+      if (/crm|b2b|sector|database|31,?000|31,?700/i.test(q)) {
         return (
-          `WQMP protectors are OEKO-TEX Standard 100 certified, and we have independent UK test reports available for trade buyers. ` +
-          `Pillow and product PDFs are linked on the site. Happy to note certification needs on your quote — which facility are you supplying?`
-        );
-      }
-
-      if (/how (?:do i |to )?(?:order|buy|purchase|checkout|pay)|quote|rfq|get started|close|deal/i.test(q)) {
-        return (
-          `Easiest path on the website:\n` +
-          `1) Pick products & sizes on the page\n` +
-          `2) Add them to Request a quote\n` +
-          `3) Enter your details and request the quote (or pay via checkout when ready)\n\n` +
-          `Formal quotes are confirmed within 24 hours. I can also take your details here and the team will follow up — ` +
-          `or open Request a quote now and I'll stay out of the way while you finish.`
+          `Our in-house CRM already holds 31,700+ verified UK B2B contacts: 10,400+ property management, 9,000+ hospitality & accommodation, 3,750+ care homes, 2,700+ procurement, 1,430+ retailers and 1,420+ commercial laundries. Tell me your target sector for a sample plan.`
         );
       }
 
@@ -845,111 +802,39 @@
         return "__WHATSAPP_HANDOFF__";
       }
 
-      if (/what do you (sell|offer)|product(?:s)?|range|catalog|catalogue|what have you got/i.test(q)) {
-        return CatalogFacts.listSummary() + "\n\nWhich of those fits your facility best?";
+      if (/what do you (sell|offer|do)|service(?:s)?|how.*start|territory/i.test(q)) {
+        return CatalogFacts.listSummary() + "\n\nWhich of these fits your business best?";
       }
 
       if (/price|pricing|cost|how much|£|gbp/i.test(q)) {
-        const product = CatalogFacts.findProduct(q);
-        if (product?.sizes?.length) {
-          const lines = product.sizes
-            .slice(0, 6)
-            .map((s) => `• ${s.name}: £${Number(s.price).toFixed(2)}`)
-            .join("\n");
-          return (
-            `Trade pricing for ${product.title} (ex-VAT):\n${lines}\n` +
-            `MOQ ${product.moq || 20} per size. Add to Request a quote for freight + VAT, or tell me your volume and I'll help you close it.`
-          );
-        }
-        if (CatalogFacts.products.length) {
-          const lines = CatalogFacts.products
-            .map((p) => `• ${p.title}: from £${Number(p.basePrice).toFixed(2)}`)
-            .join("\n");
-          return (
-            `Guide trade prices (ex-VAT):\n${lines}\n` +
-            `Which product and size do you need?`
-          );
-        }
         return (
-          `Trade pricing starts from around £1.92–£7.27 per piece depending on product and size. ` +
-          `Tell me the product and size and I'll give the trade figure, or open Request a quote on the page for a full estimate.`
-        );
-      }
-
-      const product = CatalogFacts.findProduct(q);
-      if (product && /tell me about|what is|details|spec|waterproof|pillow|protector|terry|wqmp|qmp/i.test(q)) {
-        const specs = (product.specs || []).slice(0, 4).map((s) => `• ${s}`).join("\n");
-        return (
-          `${product.title}: ${product.desc || ""}\n${specs ? specs + "\n" : ""}` +
-          `From £${Number(product.basePrice).toFixed(2)}/piece · MOQ ${product.moq || 20}. ` +
-          `Shall I help you add this to a quote?`
-        );
-      }
-
-      if (product) {
-        return (
-          `Great choice — ${product.title} is a strong trade seller` +
-          (product.tag ? ` (${product.tag})` : "") +
-          `. From £${Number(product.basePrice).toFixed(2)}/piece, MOQ ${product.moq || 20} per size. ` +
-          `What sizes and roughly how many pieces do you need?`
+          `Pricing depends on your niche, search volume and postcode territory (flat monthly territory rental or pay-per-lead). ` +
+          `Submit your niche and target area in the Claim Your Territory form on the homepage — or WhatsApp Adeel on +44 7999 988450 for exact availability.`
         );
       }
 
       return null;
     },
 
-    /** Adeel-style local tools — instant answers before LLM (no API cost). */
+    /** Instant local helper answers before LLM. */
     runPowerTools(q, lead) {
       const lower = q.toLowerCase();
 
-      if (/compare|vs|versus|difference between|which (?:is )?better/.test(lower)) {
-        return (
-          `Quick trade comparison:\n` +
-          `• **WQMP** — waterproof + quilted (hotels/care, silent TPU, OEKO-TEX)\n` +
-          `• **QMP** — quilted, non-waterproof (lighter budget properties)\n` +
-          `• **Terry** — waterproof terry (care homes, heavy laundry)\n` +
-          `• **Pillows (value)** — microfibre shell, vacuum packed, £7/pc duck or goose\n` +
-          `• **Pillows (premium)** — cotton shell, branded zip bag, £8/pc duck or goose\n\n` +
-          `Tell me your facility type and I'll narrow it to one line.`
-        );
-      }
-
-      if (/recommend|best (?:for|product)|what should (?:i|we) (?:buy|order)|suitable for/.test(lower)) {
-        const ft = lead.facilityType || "";
-        if (/care|nursing/.test(lower + " " + ft)) {
-          return `For **care homes**, we usually start with **Terry waterproof** or **WQMP** — washable at 60°C, OEKO-TEX, trade MOQ 20/size. How many beds are you covering?`;
-        }
-        if (/hotel|hospitality/.test(lower + " " + ft)) {
-          return `For **hotels**, **WQMP** plus **feather & down pillows** are the usual pair — protects mattresses and lifts guest feel. What's your room count?`;
-        }
-        if (/guest|bnb|airbnb/.test(lower + " " + ft)) {
-          return `For **guest houses / short lets**, **WQMP** in trade boxes keeps turn costs down vs replacing mattresses. Which sizes do you need?`;
-        }
-        return `Tell me if you're supplying a **hotel, care home, guest house, or retailer** and I'll recommend the right trade line + MOQ.`;
-      }
-
-      if (/ready to quote|am i qualified|have you got (?:my|enough)|what (?:else )?do you need/.test(lower)) {
+      if (/ready|qualified|have you got (?:my|enough)|what (?:else )?do you need/.test(lower)) {
         const missing = [];
-        if (!lead.facilityType) missing.push("facility type");
-        if (!lead.email) missing.push("business email");
-        if (!lead.volume && !lead.products?.length) missing.push("volume or products");
+        if (!lead.facilityType) missing.push("service niche");
+        if (!lead.region) missing.push("target area");
+        if (!lead.email) missing.push("email or phone");
         if (!missing.length) {
           return this.closingLine(lead);
         }
-        return `Almost there — I still need your ${missing.join(" and ")} to prioritise a trade quote.`;
+        return `Almost there — share your ${missing.join(" and ")} so we can check territory availability.`;
       }
 
-      if (/contact|phone|email|call|speak|human|manager|real person|talk to (?:someone|a person)/i.test(lower) && !/@/.test(lower)) {
+      if (/sample|audit|check.*visibility|check.*territory/.test(lower)) {
         return (
-          `For a fast trade quote, WhatsApp Adeel at ${CatalogFacts.contact.phoneDisplay || "+44 7999 988450"} ` +
-          `or email ${CatalogFacts.contact.email || "info@roseempire.co.uk"}. I can also help here with products and MOQ.`
-        );
-      }
-
-      if (/sample|try before|feel the product|test pack/.test(lower)) {
-        return (
-          `We can arrange **sample boxes** for serious trade buyers — reply with facility type, sizes, and business email, ` +
-          `or WhatsApp Adeel with those details. MOQ on full orders stays 20 pieces per size.`
+          `Happy to run a free territory & visibility check — reply with your niche, target Manchester/UK postcodes and email, ` +
+          `or WhatsApp Adeel on ${CatalogFacts.contact.phoneDisplay || "+44 7999 988450"}.`
         );
       }
 
@@ -957,20 +842,18 @@
     },
 
     qualifyReady(lead) {
-      return Boolean(lead.facilityType && lead.email && (lead.volume || lead.products.length));
+      return Boolean(lead.facilityType && lead.email && (lead.region || lead.products.length));
     },
 
     closingLine(lead) {
       const bits = [];
       if (lead.facilityType) bits.push(lead.facilityType);
-      if (lead.business) bits.push(lead.business);
-      if (lead.volume) bits.push(lead.volume);
+      if (lead.region) bits.push(lead.region);
       if (lead.products.length) bits.push(lead.products.slice(0, 2).join(" & "));
-      const summary = bits.length ? ` I've got you down for ${bits.join(" · ")}.` : "";
+      const summary = bits.length ? ` I've noted ${bits.join(" · ")}.` : "";
       return (
-        `You're in good shape for a trade quote.${summary} ` +
-        `Next step: tap Request a quote on the site, add your sizes, and submit — or reply with any last sizes and I'll make sure the team prioritises ${lead.email}. ` +
-        `We confirm formal quotes within 24 hours. Prefer WhatsApp? Tap Chat on WhatsApp below and I'll connect you straight away.`
+        `You're all set for a territory check.${summary} ` +
+        `Submit the Claim Your Territory form on the homepage or tap Chat on WhatsApp below to speak directly with Adeel (+44 7999 988450).`
       );
     },
 
@@ -1080,8 +963,8 @@
           } else {
             lowConfidence = true;
             parts.push(
-              `I can help with wholesale products, MOQ (20/size), trade pricing, certifications, UK delivery, and getting your quote started. ` +
-                `What would you like to know — or shall I connect you on WhatsApp with Adeel?`
+              `I can help with Rank & Rent exclusive leads, Local SEO Manchester, AEO/GEO AI search optimisation, and our 31,700+ UK B2B CRM. ` +
+                `What niche and area are you targeting — or shall I connect you on WhatsApp with Adeel?`
             );
           }
         }
@@ -1092,7 +975,7 @@
         lead.asked._emailThanks = true;
         SalesLead.save();
         await Leads.capture(lead.email, query);
-        parts.push(`Thanks — I've logged ${lead.email} for the wholesale team.`);
+        parts.push(`Thanks — I've logged ${lead.email} for the Manchester growth team.`);
       }
 
       if (this.qualifyReady(lead)) {
@@ -1108,8 +991,8 @@
         const field = this.missingField(lead);
         const ask = field ? this.askFor(field, lead) : "";
         if (ask) parts.push(ask);
-        else if (/quote|order|buy|need|interested|looking for/i.test(query)) {
-          parts.push("If you share your facility type and a rough volume, I can steer you straight into Request a quote.");
+        else if (/lead|seo|rank|rent|territory|audit|interested|looking for/i.test(query)) {
+          parts.push("Share your service niche and target postcodes and I'll check territory availability.");
         }
       }
 
@@ -1141,7 +1024,7 @@
       for (const chunk of state.siteIndex.chunks) {
         let score = overlap(qTokens, chunk.keywords) * 2;
         if (chunk.path === state.pathname) score += 3;
-        if (/wholesale|bulk|sales|moq|quote|protector|pillow/.test(q)) score += 4;
+        if (/rank|rent|seo|aeo|geo|lead|manchester|crm|b2b/.test(q)) score += 4;
         if (/price|pricing|plan|cost/.test(q)) score += 3;
         if (/about|mission|brand/.test(q) && chunk.path === "/about") score += 5;
         if (profile.topic !== "general" && chunk.text.toLowerCase().includes(profile.topic)) score += 2;
@@ -1195,13 +1078,13 @@
   function openingForQuery(query, profile) {
     const q = query.toLowerCase();
     if (/^(hi|hello|hey|hii)\b/.test(q)) {
-      return `Hello! I'm Sarah — Rose Empire wholesale.`;
+      return `Hello! I'm Sarah at Rose Empire Manchester.`;
     }
     if (/price|pricing|cost|plan/.test(q)) {
-      return `On trade pricing:`;
+      return `On pricing & territories:`;
     }
-    if (/wholesale|bulk|sales|moq|quote/.test(q)) {
-      return `For wholesale buyers:`;
+    if (/rank|rent|seo|aeo|geo|lead|crm/.test(q)) {
+      return `From Rose Empire Manchester:`;
     }
     if (/who|about|mission|brand/.test(q)) {
       return `About Rose Empire:`;
@@ -1988,14 +1871,14 @@
     state.messages.push({
       role: "assistant",
       content:
-        "Hi — I'm Sarah, your Rose Empire wholesale representative. I can answer product questions, explain MOQs and trade pricing, take your details, and help you start a quote on this site. What are you looking for today?",
+        "Hi — I'm Sarah at Rose Empire Manchester. I can help you check territory availability for Rank & Rent leads, Local SEO Manchester, AEO/GEO AI search, or our 31,700+ UK B2B CRM. What service and area are you targeting?",
     });
     saveSession();
     renderMessages();
   }
 
   if (!state.ownerMode) {
-    input.placeholder = "Ask about products, MOQ, pricing, or get a quote…";
+    input.placeholder = "Ask about Rank & Rent, Manchester SEO, AEO/GEO, or B2B leads…";
   }
 
   window.RoseEmpireSarah = {

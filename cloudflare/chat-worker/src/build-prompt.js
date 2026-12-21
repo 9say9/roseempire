@@ -1,50 +1,30 @@
 const SITE_PAGES = `
 SITE (https://www.roseempire.co.uk):
-- Home catalog + quote cart + Secure Stripe checkout (same flow on all sector pages).
-- Wholesale mattress protectors: /wholesale-mattress-protectors.html
-- Wholesale pillows: /wholesale-pillows.html
-- Sectors: /hotels.html, /care-homes.html, /holiday-lets.html, /student-accommodation.html
-- Shipping & returns: /shipping-and-returns.html — UK mainland £10/box, Scotland & NI £15/box; VAT on products and shipping.
-- Sample pack: request via quote form — credited on first wholesale box order (no fake retail pricing).
-- Contact: info@roseempire.co.uk, +44 7999 988450, WhatsApp wa.me/447999988450. Warehouse: 5 Sagar Street, Manchester M8 8EU. Do not quote opening/closing hours — offer phone, WhatsApp, or email and say the team responds as soon as possible.
+- Home / Claim your territory: / (#claim-territory)
+- Rank & Rent Lead Generation UK: /rank-and-rent-uk.html — exclusive inbound calls & enquiries, one partner per niche and postcode, zero Google Ads spend.
+- Local SEO Manchester: /local-seo-manchester.html — Google Map Pack top-3, technical speed, LocalBusiness & Service schema, IndexNow across all 10 Greater Manchester boroughs.
+- AEO & GEO (AI Search Optimisation): /aeo-geo-manchester.html — getting businesses cited and recommended by ChatGPT, Perplexity, Gemini and Google AI Overviews.
+- UK B2B Lead Generation & CRM Pipelines: /b2b-lead-generation-uk.html — backed by our in-house CRM of 31,700+ UK B2B contacts.
+- Privacy policy: /privacy.html
+- Contact: info@roseempire.co.uk, +44 7999 988450, WhatsApp wa.me/447999988450. Office: 5 Sagar Street, Manchester, M8 8EU, United Kingdom. Do not quote office opening hours — offer phone, WhatsApp, or email and say the team responds as soon as possible.
 `.trim();
 
-export function formatCatalogForBots(catalog) {
-  const lines = [];
-  if (!catalog) {
-    return "(Catalog unavailable — ask customer to check roseempire.co.uk or email info@roseempire.co.uk)";
-  }
+const SERVICES_SUMMARY = `
+CORE SERVICES & FACTS (Rose Empire Manchester):
+1. Rank & Rent UK (/rank-and-rent-uk.html): We build, rank and maintain local service websites in Manchester and across the UK. Every phone call and quote form routes 100% exclusively to one partner business per niche and postcode area.
+2. Local SEO Manchester (/local-seo-manchester.html): Google Business Profile optimisation, Map Pack top-3 ranking, fast borough-level landing pages and conversion tracking across Manchester, Salford, Stockport, Trafford, Bolton, Bury, Oldham, Rochdale, Tameside and Wigan.
+3. AEO & GEO (/aeo-geo-manchester.html): Answer Engine Optimisation and Generative Engine Optimisation (llms.txt, schema graphs, entity citations) so AI assistants recommend your business first.
+4. UK B2B Lead Generation & CRM (/b2b-lead-generation-uk.html): 31,700+ verified UK B2B contacts already in our CRM:
+   - Property management & letting: 10,400+
+   - Hospitality (hotels, guest houses, holiday parks, serviced apartments, Airbnb): 9,000+
+   - Care homes: 3,750+
+   - Procurement: 2,700+
+   - Retailers: 1,430+
+   - Commercial laundries: 1,420+
+   - Student accommodation: 920+
+`.trim();
 
-  const w = catalog.wholesale || {};
-  lines.push("WHOLESALE FACTS (from live catalog-data.json):");
-  lines.push("- MOQ: " + (w.moqPerSize || 20) + " pieces per product size (" + (w.boxLabel || "full trade boxes only") + ").");
-  lines.push("- Pillows: 5 pieces per box. Value line (microfibre shell): vacuum packed, GBP 7.00/pc duck or goose. Premium line (cotton shell): Rose Empire branded zip bag, GBP 8.00/pc duck or goose. Pillow-cover protector boxes: 40 pieces.");
-  if (w.volumeDiscounts && w.volumeDiscounts.length) {
-    for (const d of w.volumeDiscounts) lines.push("- Volume discount: " + d.label + ".");
-  }
-  if (w.tradeNote) lines.push("- " + w.tradeNote);
-  if (w.quoteNote) lines.push("- " + w.quoteNote);
-  if (w.shippingNote) lines.push("- Shipping: " + w.shippingNote);
-  const c = catalog.contact || {};
-  lines.push("- Contact: " + (c.email || "info@roseempire.co.uk") + ", " + (c.phoneDisplay || "+44 7999 988450"));
-  lines.push("- Catalog last updated: " + (catalog.updatedAt || "unknown"));
-  lines.push("");
-  lines.push("LIVE PRODUCT CATALOG (prices GBP per piece at trade MOQ — never invent other prices):");
-
-  for (const p of catalog.products || []) {
-    const sizes = (p.sizes || [])
-      .map((s) => s.name + ": GBP " + Number(s.price).toFixed(2) + "/pc (MOQ " + (s.moq || p.moq) + ")")
-      .join("; ");
-    lines.push("- " + p.title + " [id: " + p.id + ", " + p.category + "]");
-    lines.push("  " + (p.desc || "").replace(/\n/g, " "));
-    if (sizes) lines.push("  Sizes/prices: " + sizes);
-    if (p.highlights && p.highlights.length) lines.push("  Highlights: " + p.highlights.join(", ") + ".");
-    lines.push("  Order: add sizes on https://www.roseempire.co.uk/ then Stripe checkout or RFQ quote PDF.");
-  }
-  return lines.join("\n");
-}
-
-export function buildSystemPrompt(context, rules, catalog) {
+export function buildSystemPrompt(context, rules) {
   const base = rules[context] || rules.sarah;
-  return [base, "", "---", SITE_PAGES, "", formatCatalogForBots(catalog)].join("\n");
+  return [base, "", "---", SITE_PAGES, "", SERVICES_SUMMARY].join("\n");
 }
