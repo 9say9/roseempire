@@ -4,8 +4,6 @@ import { SARAH_TOOL_DECLARATIONS, executeSarahTool } from "./sarah-tools.js";
 
 const PRIMARY_MODEL = "gemini-2.5-flash";
 const FALLBACK_MODEL = "gemini-2.5-flash-lite";
-const DEFAULT_CATALOG_URL = "https://www.roseempire.co.uk/catalog-data.json";
-const CATALOG_TTL_MS = 5 * 60 * 1000;
 const MAX_TOOL_ROUNDS = 4;
 
 const CORS = {
@@ -14,31 +12,11 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
-let catalogCache = { data: null, fetchedAt: 0 };
-
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { "Content-Type": "application/json", ...CORS },
   });
-}
-
-async function fetchCatalog(env) {
-  const now = Date.now();
-  if (catalogCache.data && now - catalogCache.fetchedAt < CATALOG_TTL_MS) {
-    return catalogCache.data;
-  }
-  const url = env.CATALOG_URL || DEFAULT_CATALOG_URL;
-  try {
-    const resp = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } });
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    const data = await resp.json();
-    catalogCache = { data, fetchedAt: now };
-    return data;
-  } catch (err) {
-    console.error("Catalog fetch failed:", err.message);
-    return catalogCache.data;
-  }
 }
 
 function generationConfigForModel(model) {
@@ -87,7 +65,7 @@ function extractModelParts(candidate) {
   return { text: text.trim(), functionCalls };
 }
 
-async function runWithModel(apiKey, model, systemInstruction, contents, catalog, toolsEnabled) {
+async function runWithModel(apiKey, model, systemInstruction, contents, toolsEnabled) {
   const toolsUsed = [];
   let conversation = [...contents];
   let lastText = "";
@@ -121,7 +99,7 @@ async function runWithModel(apiKey, model, systemInstruction, contents, catalog,
       const name = fc.name;
       const args = fc.args || {};
       toolsUsed.push(name);
-      const result = executeSarahTool(name, args, catalog);
+      const result = executeSarahTool(name, args);
       responseParts.push({
         functionResponse: {
           name,
@@ -166,8 +144,7 @@ export default {
       return jsonResponse({ error: "Invalid context." }, 400);
     }
 
-    const catalog = await fetchCatalog(env);
-    const systemInstruction = buildSystemPrompt(context, rules, catalog);
+    const systemInstruction = buildSystemPrompt(context, rules);
 
     const contents = [];
     for (const turn of history.slice(-10)) {
@@ -187,11 +164,11 @@ export default {
     let reply = "";
 
     try {
-      let result = await runWithModel(apiKey, primary, systemInstruction, contents, catalog, toolsEnabled);
+      let result = await runWithModel(apiKey, primary, systemInstruction, contents, toolsEnabled);
       if (result.error || !result.reply) {
         fallback = true;
         modelUsed = FALLBACK_MODEL;
-        result = await runWithModel(apiKey, FALLBACK_MODEL, systemInstruction, contents, catalog, toolsEnabled);
+        result = await runWithModel(apiKey, FALLBACK_MODEL, systemInstruction, contents, toolsEnabled);
       }
       if (result.error) {
         return jsonResponse({ error: "AI service error: " + result.error }, 502);
@@ -201,7 +178,7 @@ export default {
       if (!reply) {
         fallback = true;
         modelUsed = FALLBACK_MODEL;
-        const retry = await runWithModel(apiKey, FALLBACK_MODEL, systemInstruction, contents, catalog, toolsEnabled);
+        const retry = await runWithModel(apiKey, FALLBACK_MODEL, systemInstruction, contents, toolsEnabled);
         reply = retry.reply || "";
         toolsUsed = retry.toolsUsed || toolsUsed;
       }
@@ -220,7 +197,6 @@ export default {
       model: modelUsed,
       toolsUsed,
       fallback,
-      catalogUpdatedAt: catalog?.updatedAt || null,
     });
   },
 };
