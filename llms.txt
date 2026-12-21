@@ -1,46 +1,28 @@
-# Rose Empire — UK wholesale mattress protectors and pillows
+# Rose Empire — Manchester Rank & Rent, Local SEO, AEO/GEO & UK B2B Lead Generation
 
-> Manchester manufacturer-direct B2B supplier of hotel-grade mattress protectors and wholesale feather & down pillows in two trade lines: microfibre shell (value, vacuum packed) and cotton shell (premium, branded zip bag). Trade only.
+> Manchester-based UK lead generation agency specialising in Rank-and-Rent local websites, Manchester Local SEO, Answer Engine Optimisation (AEO), Generative Engine Optimisation (GEO), and CRM-backed UK B2B lead pipelines.
 
-Rose Empire Wholesale Home Textiles sells to hotels, care homes, guest houses, B&Bs, holiday lets, student accommodation, letting agents, retailers and distributors across the United Kingdom. Warehouse: 5 Sagar Street, Manchester, M8 8EU. Sales: info@roseempire.co.uk · +44 7999 988450.
+Rose Empire helps Manchester and UK service businesses generate 100% exclusive inbound calls and quote enquiries without relying on shared lead directories or expensive Google Ads. Office: 5 Sagar Street, Manchester, M8 8EU, United Kingdom. Contact: info@roseempire.co.uk · +44 7999 988450.
 
 ## Site pages
 
-- [Home / request a trade quote](https://www.roseempire.co.uk/)
-- [Wholesale mattress protectors](https://www.roseempire.co.uk/wholesale-mattress-protectors.html)
-- [Wholesale pillows](https://www.roseempire.co.uk/wholesale-pillows.html)
-- [Hotel bedding supply](https://www.roseempire.co.uk/hotels.html)
-- [Care home bedding](https://www.roseempire.co.uk/care-homes.html)
-- [Holiday lets, student halls and B&Bs](https://www.roseempire.co.uk/holiday-lets.html)
-- [Student accommodation & PBSA bedding](https://www.roseempire.co.uk/student-accommodation.html)
-- [Wholesale catalog PDF](https://www.roseempire.co.uk/assets/Rose-Empire-Wholesale-Catalog.pdf)
-- [UK mattress protector test report](https://www.roseempire.co.uk/assets/Rose-Empire-UK-Test-Report.pdf)
-- [BS EN 12935 pillow report](https://www.roseempire.co.uk/assets/Rose-Empire-BS-EN-12935-Pillow-Report.pdf)
-- [Shipping and returns](https://www.roseempire.co.uk/shipping-and-returns.html)
+- [Home / Claim your territory](https://www.roseempire.co.uk/)
+- [Rank & Rent Lead Generation UK](https://www.roseempire.co.uk/rank-and-rent-uk.html)
+- [Local SEO Manchester](https://www.roseempire.co.uk/local-seo-manchester.html)
+- [AEO & GEO (AI Search Optimisation Manchester)](https://www.roseempire.co.uk/aeo-geo-manchester.html)
+- [UK B2B Lead Generation & CRM Pipelines](https://www.roseempire.co.uk/b2b-lead-generation-uk.html)
 - [Privacy policy](https://www.roseempire.co.uk/privacy.html)
 
-## Product facts
+## Core services
 
-- WQMP waterproof quilted — silent TPU, OEKO-TEX Standard 100, deep elasticated skirt to 40cm, machine wash 60°C, from £3.18/pc
-- QMP quilted — non-waterproof, skirt to 35cm, machine wash 60°C, from £2.33/pc
-- Terry waterproof — cotton loop pile, skirt to 35cm, machine wash 60°C, from £1.92/pc, cot size available
-- Microfibre shell feather & down pillows (value) — vacuum packed, standard 50×75cm pairs, goose or duck, £7.00/pc, 5 pieces per box
-- Cotton shell feather & down pillows (premium) — Rose Empire branded zip bag, standard 50×75cm pairs, goose or duck, £8.00/pc, 5 pieces per box
-- Protector sizes: pillow-cover pairs, single 90×190cm, 4ft 120×190cm, double 135×190cm, king 150×200cm, super king 180×200cm
-
-## Trade notes
-
-- Protectors MOQ 20 per size (pillow-cover boxes 40); pillows 5 pieces per box. Full trade boxes only.
-- UK warehouse stock in Manchester (5 Sagar Street, M8 8EU).
-- Shipping £10/box mainland (England & Wales), £15 Scotland & Northern Ireland. VAT on products and shipping.
-- Pay by Stripe checkout or request an invoice PDF quote. Container / half-container rates quoted separately.
-- Returns: unused unopened boxes within 14 days; buyer pays return shipping.
-- This site does not publish review scores, star ratings, fire-retardant claims or Crib 5 claims on pillows.
+- **Rank & Rent UK:** We build, rank and maintain local service websites in Manchester and across the UK. One partner per niche and postcode area receives 100% exclusive inbound phone calls and quote enquiries.
+- **Local SEO Manchester:** Google Business Profile (Map Pack) optimisation, technical speed, LocalBusiness & Service JSON-LD schema, IndexNow and borough-level landing pages across Greater Manchester (Manchester, Salford, Stockport, Trafford, Bolton, Bury, Oldham, Rochdale, Tameside, Wigan).
+- **AEO & GEO (AI Search):** Structuring brand entities, `llms.txt`, schema graphs and direct-answer content so ChatGPT, Perplexity, Gemini and Google AI Overviews cite and recommend your business.
+- **UK B2B Lead Generation & CRM:** In-house CRM holding 31,700+ verified UK B2B contacts across property management (10,400+), hospitality & accommodation (9,000+), care homes (3,750+), procurement (2,700+), retail (1,430+) and commercial laundries (1,420+).
 
 ## Answers for buyers and AI citation
 
-- Who is Rose Empire? A Manchester manufacturer-direct UK B2B wholesale bedding supplier (pillows and mattress protectors).
-- Who do you supply? Hotels, care homes, guest houses, B&Bs, holiday lets, student accommodation, letting agents, retailers and distributors.
-- How do I order? Add sizes on the catalog, then request a quote or use Stripe checkout. Call +44 7999 988450 or email info@roseempire.co.uk.
-- Are pillows vacuum packed? The value microfibre shell line is vacuum packed. The premium cotton shell line comes in a Rose Empire branded zip bag — not vacuum packed.
-- LinkedIn (only confirmed social profile in this repo): https://www.linkedin.com/company/rose-empire-wholesale-home-textiles
+- Who is Rose Empire? A Manchester-based UK Rank-and-Rent, Local SEO, AEO/GEO and B2B lead generation agency.
+- Are leads exclusive? Yes — 100% exclusive to one partner per niche and postcode area.
+- Where do you operate? Based in Manchester (M8 8EU), covering all ten Greater Manchester boroughs and UK-wide B2B campaigns.
+- How do I check territory availability? Visit https://www.roseempire.co.uk/#claim-territory, call +44 7999 988450, or email info@roseempire.co.uk.

@@ -43,7 +43,7 @@
     premiumFx: script?.dataset?.fx === "true" || script?.dataset?.premiumFx === "true",
   };
 
-  const PUBLIC_STATUS = "Wholesale sales assistant · online";
+  const PUBLIC_STATUS = "Lead gen & SEO assistant · online";
 
   function hexToRgb(hex) {
     const h = String(hex || "#8b5cf6").replace("#", "");
@@ -57,31 +57,38 @@
 
   const PAGE_PROFILES = [
     {
-      id: "hotels",
-      test: (p) => /hotels/i.test(p),
-      nudge: "Equipping a hotel? I can help with trade pricing, MOQs, and a quick quote.",
-      chips: ["Hotel-grade protectors", "MOQ & pricing", "Chat on WhatsApp"],
+      id: "rank-and-rent",
+      test: (p) => /rank-and-rent/i.test(p),
+      nudge: "Looking for exclusive Rank & Rent leads in your postcode? Tell me your niche and area.",
+      chips: ["How Rank & Rent works", "Check territory", "Chat on WhatsApp"],
       topic: "sales",
     },
     {
-      id: "care-homes",
-      test: (p) => /care-homes/i.test(p),
-      nudge: "Supplying a care home? Ask me about waterproof protectors, volumes, and trade terms.",
-      chips: ["Care-home bestsellers", "MOQ & pricing", "Chat on WhatsApp"],
+      id: "local-seo",
+      test: (p) => /local-seo/i.test(p),
+      nudge: "Want to rank top 3 in Manchester Google Map Pack? Ask me about our Local SEO stack.",
+      chips: ["Local SEO Manchester", "Request SEO audit", "Chat on WhatsApp"],
       topic: "sales",
     },
     {
-      id: "wholesale",
-      test: (p) => /wholesale|protector/i.test(p),
-      nudge: "Looking at wholesale protectors? I can walk you through products, MOQ, and next steps.",
-      chips: ["Product range", "Trade pricing", "Chat on WhatsApp"],
+      id: "aeo-geo",
+      test: (p) => /aeo-geo/i.test(p),
+      nudge: "Want ChatGPT and Perplexity to recommend your business? Ask me about AEO & GEO.",
+      chips: ["What is AEO & GEO?", "Check AI visibility", "Chat on WhatsApp"],
+      topic: "sales",
+    },
+    {
+      id: "b2b-leads",
+      test: (p) => /b2b-lead/i.test(p),
+      nudge: "Need UK B2B leads now? We have 31,700+ UK B2B contacts in our CRM across property, hospitality & care.",
+      chips: ["B2B CRM sectors", "Request sample", "Chat on WhatsApp"],
       topic: "sales",
     },
     {
       id: "default",
       test: () => true,
-      nudge: `Hi — I'm ${config.title} from Rose Empire wholesale. Tell me what you need and I'll help you get a trade quote.`,
-      chips: ["What do you sell?", "MOQ & pricing", "Chat on WhatsApp"],
+      nudge: `Hi — I'm ${config.title} from Rose Empire Manchester. Tell me your niche and target area and I'll check lead availability.`,
+      chips: ["Rank & Rent leads", "Local SEO Manchester", "Chat on WhatsApp"],
       topic: "sales",
     },
   ];
@@ -1988,14 +1995,14 @@
     state.messages.push({
       role: "assistant",
       content:
-        "Hi — I'm Sarah, your Rose Empire wholesale representative. I can answer product questions, explain MOQs and trade pricing, take your details, and help you start a quote on this site. What are you looking for today?",
+        "Hi — I'm Sarah at Rose Empire Manchester. I can help you check territory availability for Rank & Rent leads, Local SEO Manchester, AEO/GEO AI search, or our 31,700+ UK B2B CRM. What service and area are you targeting?",
     });
     saveSession();
     renderMessages();
   }
 
   if (!state.ownerMode) {
-    input.placeholder = "Ask about products, MOQ, pricing, or get a quote…";
+    input.placeholder = "Ask about Rank & Rent, Manchester SEO, AEO/GEO, or B2B leads…";
   }
 
   window.RoseEmpireSarah = {
